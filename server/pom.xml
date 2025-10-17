@@ -1,0 +1,82 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>es.tekniker</groupId>
+  <artifactId>tekniker.dataspace.connector.data.plane.server</artifactId>
+  <version>1.0.0</version>
+  
+   <repositories>
+       <repository>
+             <id>gitlab-maven</id>
+             <url>https://gitlab.tekniker.es/api/v4/groups/3961/-/packages/maven</url>
+       </repository>
+  </repositories>
+  
+  <properties>
+	  <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+	  <jwt.version>0.11.1</jwt.version>
+	  <http.interactions.version>0.0.10</http.interactions.version>
+	  <tekniker.dataspace.connector.version>1.0.0</tekniker.dataspace.connector.version>
+  </properties>
+  
+  
+  <dependencies>
+	
+	    <!-- JJWT :: API -->
+		<!--- See more: https://mvnrepository.com/artifact/io.jsonwebtoken/jjwt-api -->	
+		<dependency>
+		    <groupId>io.jsonwebtoken</groupId>
+		    <artifactId>jjwt-api</artifactId>
+		    <version>${jwt.version}</version>		    
+		</dependency>
+		
+		<!-- JJWT :: Impl -->
+		<!--- See more: https://mvnrepository.com/artifact/io.jsonwebtoken/jjwt-impl -->	
+		<dependency>
+		    <groupId>io.jsonwebtoken</groupId>
+		    <artifactId>jjwt-impl</artifactId>
+		    <version>${jwt.version}</version>
+		    <scope>runtime</scope>
+		</dependency>
+		
+		<!-- JJJWT :: Extensions :: Jackson -->
+		<!--- See more: https://mvnrepository.com/artifact/io.jsonwebtoken/jjwt-jackson -->	
+		<dependency>
+		    <groupId>io.jsonwebtoken</groupId>
+		    <artifactId>jjwt-jackson</artifactId>
+		    <version>${jwt.version}</version>
+		    <scope>runtime</scope>
+		</dependency>
+		
+		<!-- Tekniker HTTP Library -->
+		<!-- See more: https://gitlab.tekniker.es/TEKNIKER/lib/java/http -->
+		<dependency>
+			<groupId>es.tekniker</groupId>
+  			<artifactId>http</artifactId>
+ 			<version>${http.interactions.version}</version>
+		</dependency>
+
+		<!-- Tekniker Dataspace Connector Commons -->
+		<dependency>
+			<groupId>es.tekniker</groupId>
+			<artifactId>tekniker.dataspace.connector.commons</artifactId>
+			<version>${tekniker.dataspace.connector.version}</version>
+		</dependency>
+
+  </dependencies>
+  
+   <build>
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-compiler-plugin</artifactId>
+					<configuration>
+						<source>17</source>
+						<target>17</target>
+					</configuration>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+  </build>
+  
+</project>

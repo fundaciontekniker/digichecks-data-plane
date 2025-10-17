@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration debug="false">
+
+   <!-- PROPERTIES FOR THE NAME OF THE LOG FILE -->
+    <property name="loggingDir" value="${catalina.base}/logs/data_plane"/>
+    <property name="logVersion" value="v0.1"/>
+   
+    <!-- PROPERTIES FOR THE LINE CONTENT OF THE LOG FILE -->
+    <!-- TO BE UPDATED FOR EACH APPLICATION -->
+	<property name="contextName" value="data_plane" /><!-- name of log file -->
+	<property name="environmentName" value="development"/> <!-- name of the environment development, production, pre-production, ... -->
+    <property name="applicationName" value="api"/> <!-- name of the application to be deployed--> 
+    <property name="applicationVersion" value="0.1"/> <!-- version of the application to be deployed-->
+	
+	  <!--  ENCODER PATTERN TO GET THE LOG PATTERN -->    
+   <property name="encoderPattern" value="[%d] ${HOSTNAME} ${environmentName} ${applicationName} ${applicationVersion} %t %class %method %-5p - %line -%xException{full} %msg%n"/>
+   
+    <!-- Stop output INFO at start -->
+   <statusListener class="ch.qos.logback.core.status.NopStatusListener" />
+   
+	<appender name="STDOUT"
+		class="ch.qos.logback.core.ConsoleAppender">
+		<!-- encoders are assigned the type ch.qos.logback.classic.encoder.PatternLayoutEncoder 
+			by default -->
+		<encoder>
+			<pattern>${encoderPattern}</pattern>
+		</encoder>
+	</appender>
+	<appender name="FILE"
+		class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<rollingPolicy
+			class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<fileNamePattern>${loggingDir}/${contextName}_%d{yyyy-MM-dd}_${applicationVersion}.log</fileNamePattern>
+		</rollingPolicy>
+		<encoder>
+			<pattern>${encoderPattern}</pattern>
+		</encoder>
+	</appender>
+
+	<logger name="tekniker.dataspace.connector" level="INFO" />
+	<root level="WARN">
+		<appender-ref ref="STDOUT" />
+		<appender-ref ref="FILE" />
+	</root>
+
+</configuration>

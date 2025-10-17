@@ -1,0 +1,127 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>es.tekniker</groupId>
+  <artifactId>tekniker.dataspace.connector.data.plane.ws</artifactId>
+  <version>0.0.1</version>
+  <packaging>war</packaging>
+  
+  <properties>
+	  	<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+	  	<cxf.version>4.0.4</cxf.version>
+		<jakarta.jackson.version>2.14.1</jakarta.jackson.version>
+		<org.springframework.version>6.1.7</org.springframework.version>
+		<jakarta.servlet.version>6.1.0</jakarta.servlet.version>
+		<openapi.description.version>4.0.4</openapi.description.version>
+		<tekniker.dataspace.connector.version>1.0.0</tekniker.dataspace.connector.version>
+  </properties>
+
+		
+	<dependencies>
+		
+		<!-- Apache CXF Runtime JAX-WS Frontend-->
+		<!-- See more: https://mvnrepository.com/artifact/org.apache.cxf/cxf-rt-frontend-jaxws -->
+		<dependency>
+			<groupId>org.apache.cxf</groupId>
+			<artifactId>cxf-rt-frontend-jaxws</artifactId>
+			<version>${cxf.version}</version>
+		</dependency>
+		
+		<!-- Apache CXF JAX-RS Service Description-->
+		<!-- See more: https://mvnrepository.com/artifact/org.apache.cxf/cxf-rt-rs-service-description -->
+		<dependency>
+			<groupId>org.apache.cxf</groupId>
+			<artifactId>cxf-rt-rs-service-description</artifactId>
+			<version>${cxf.version}</version>
+		</dependency>
+		
+		<!-- Functionality to handle JSON input/output for Jakarta-RS implementations 
+		(like Jersey and RESTeasy) using standard Jackson data binding -->
+		<!-- See more: https://mvnrepository.com/artifact/com.fasterxml.jackson.jakarta.rs/jackson-jakarta-rs-json-provider -->
+		<dependency>
+			 <groupId>com.fasterxml.jackson.jakarta.rs</groupId>
+			 <artifactId>jackson-jakarta-rs-json-provider</artifactId>
+			 <version>${jakarta.jackson.version}</version>
+		</dependency>
+	
+		<!-- Spring Context provides access to configured objects like a registry (a context).
+		 It inherits its features from Spring Beans and adds support for internationalization, 
+		 event propagation, resource loading, and the transparent creation of contexts. -->
+		<!-- See more: https://mvnrepository.com/artifact/org.springframework/spring-context -->
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-context</artifactId>
+			<version>${org.springframework.version}</version>
+		</dependency>
+		
+		<!-- Spring Web provides integration features such as multipart file upload functionality 
+		and the initialization of the IoC container using Servlet listeners and a web-oriented application
+		context. It also contains an HTTP client and the web-related parts of Spring remote support. -->
+		<!-- See more: https://mvnrepository.com/artifact/org.springframework/spring-web -->
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-web</artifactId>
+			<version>${org.springframework.version}</version>
+		</dependency>
+		
+		<!-- Jakarta Servlet -->
+		<!-- See more: https://mvnrepository.com/artifact/jakarta.servlet/jakarta.servlet-api/6.1.0 -->
+		<dependency>
+		    <groupId>jakarta.servlet</groupId>
+		    <artifactId>jakarta.servlet-api</artifactId>
+		    <version>${jakarta.servlet.version}</version>
+		    <scope>provided</scope>
+		</dependency>
+
+       	<!-- Apache CXF JAX RS Service Description OpenAPI V3 -->
+		<!-- See more: https://mvnrepository.com/artifact/org.apache.cxf/cxf-rt-rs-service-description-openapi-v3 -->
+		<dependency>
+		    <groupId>org.apache.cxf</groupId>
+		    <artifactId>cxf-rt-rs-service-description-openapi-v3</artifactId>
+		    <version>${openapi.description.version}</version>
+		</dependency>
+	
+			<!-- Tekniker Dataspace Connector Data Plane Server -->
+		<dependency>
+			<groupId>es.tekniker</groupId>
+  			<artifactId>tekniker.dataspace.connector.data.plane.server</artifactId>
+  			<version>${tekniker.dataspace.connector.version}</version>			
+		</dependency>
+		
+	</dependencies>
+  
+	<build>
+		<finalName>api</finalName>
+		<resources>
+			<resource>
+				<directory>./src/main/resources</directory>
+			</resource>
+		</resources>
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-war-plugin</artifactId>
+					<version>3.3.2</version>
+				</plugin>
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-compiler-plugin</artifactId>
+					<configuration>
+						<source>17</source>
+						<target>17</target>
+					</configuration>
+				</plugin>
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-eclipse-plugin</artifactId>
+					<configuration>
+						<projectNameTemplate>[artifactId]-[version]</projectNameTemplate>
+						<wtpmanifest>true</wtpmanifest>
+						<wtpapplicationxml>true</wtpapplicationxml>
+						<wtpversion>2.0</wtpversion>
+					</configuration>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+	</build>
+</project>
